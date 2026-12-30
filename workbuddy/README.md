@@ -161,6 +161,6 @@ Windows 也可以用 `powershell -NoProfile -ExecutionPolicy Bypass -File .\star
 
 ## 许可与来源
 
-- 主题、猫、爱心和像素图标都来自同项目的 DSH 插件 `@local/starplush` 0.2.4（当前 `UNLICENSED`，仅本人使用/评估；对外分发或上架前仍需确认参考图的商用授权与授权条款）。
+- 主题、猫、爱心和像素图标都来自同项目的 DSH 插件 `@local/starplush` 0.2.4。仓库已公开可见，但 Starplush 仍为 `UNLICENSED`，并未授予再分发或商用许可；对外分发或商用前仍需确认参考图的商用授权与授权条款。
 - 猫的轮廓来自用户提供的蓝猫参考图，已重画为粉色像素猫；不在本包内附带参考原图。
 - WorkBuddy 是腾讯的产品；本包与其无关联，不含 WorkBuddy 的代码或资源，仅通过它提供的本机调试环境做外观注入。
