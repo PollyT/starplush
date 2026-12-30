@@ -1,0 +1,2 @@
+1df0a67ca762fddae225e330113cfc832f12a21b779f1137575a5aec15b56d91  starplush-workbuddy-v0.2.0.zip
+bc9bfbcacdde716fe32acd79dbdea06b1d3b5f40d4e0e90a9dc05524185a3b9e  starplush-workbuddy-v0.1.0.zip

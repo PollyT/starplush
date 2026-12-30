@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "星棉猫 Starplush",
+    "description": "Gives DeepSeek Harness a soft blush-and-lilac palette, 118 original pixel-art product icons, and a pink heart in place of the sidebar and home brand mark. A 45%-opaque pink pixel cat redrawn from the supplied reference sits at the top-left behind the conversation, with a speech bubble above its head typing a heart and three dots in sequence; it hides on narrow or embedded conversations and respects reduced motion. On enable it applies the day or night palette for the current colour scheme. In Appearance, Light pins the day palette, Dark pins the night palette, and System follows the OS; a status row in General shows the active variant. While custom, the built-in cards show no selection. File-type and third-party plugin artwork keep their default icons.",
+    "detail": "docs/DETAIL.md"
+  }
+}

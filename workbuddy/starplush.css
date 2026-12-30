@@ -1,0 +1,659 @@
+/* ==========================================================================
+   星棉猫 Starplush · WorkBuddy Desktop 主题
+   适应 WorkBuddy 5.13.x（Electron / --wb-* + --cr-* 设计令牌）
+   注入方式：通过 CDP 向每个 renderer 插入本样式，并挂一个 #starplush-pet。
+   本文件不加载任何外部资源；猫与爱心在注入时内联为 data URI。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 星棉猫自有颜色
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] body[data-application-name="workbuddy"] {
+  --starplush-ink: #7c4575;
+  --starplush-pink: #f58bb8;
+  --starplush-blush: #ffd6e8;
+  --starplush-deep: #c85d93;
+  --starplush-lilac: #b59be9;
+  --starplush-lilac-pale: #eee3ff;
+  --starplush-cream: #fffafd;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] {
+  --starplush-ink: #f2cfeb;
+  --starplush-pink: #ff9fd0;
+  --starplush-blush: #ffd6e8;
+  --starplush-deep: #ff82bf;
+  --starplush-lilac: #c8b4ff;
+  --starplush-lilac-pale: #e6d8ff;
+  --starplush-cream: #fffafd;
+}
+
+/* --------------------------------------------------------------------------
+   2. 日用（浅色）WorkBuddy 设计令牌
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] body[data-application-name="workbuddy"] {
+  /* 基础色板：灰阶整体改成粉紫灰阶；品牌色改成星棉猫的莓果粉 */
+  --wb-palette-gray-1: #fff7fc !important;
+  --wb-palette-gray-2: #fbf0ff !important;
+  --wb-palette-gray-3: #f6e9fc !important;
+  --wb-palette-gray-4: #efdcf7 !important;
+  --wb-palette-gray-5: #e4cbee !important;
+
+  --wb-palette-brand-1: #fbe8f5 !important;
+  --wb-palette-brand-2: #f6d0e8 !important;
+  --wb-palette-brand-3: #f0b8da !important;
+  --wb-palette-brand-4: #e99fcd !important;
+  --wb-palette-brand-5: #e286bf !important;
+  --wb-palette-brand-7: #c968a6 !important;
+  --wb-palette-brand-8: #b25299 !important;
+  --wb-palette-brand-9: #94418a !important;
+  --wb-palette-brand-10: #7b3f87 !important;
+
+  /* 表面 */
+  --wb-bg-primary: #fff7fc !important;
+  --wb-bg-secondary: #fbf0ff !important;
+  --wb-bg-tertiary: #f6e8fb !important;
+  --wb-bg-card: #fffbff !important;
+  --wb-bg-card-hover: #fbf0ff !important;
+  --wb-bg-card-strong: #f8edff !important;
+  --wb-bg-hover: rgb(124 69 117 / 0.06) !important;
+  --wb-bg-active: rgb(124 69 117 / 0.10) !important;
+  --wb-sidebar-bg: #fbeefe !important;
+  --wb-home-bg-primary: #f8edff !important;
+  --wb-home-bg-secondary: #fff7fc !important;
+  --wb-home-composer-card-bg: #fff9fe !important;
+  --wb-home-input-slot-bg: linear-gradient(180deg, #f3e2f8 0%, #fbf0ff 100%) !important;
+  --wb-home-composer-chip-bg-hover: #f4e2fb !important;
+  --wb-home-composer-sub-card-bg: #fbf0ff !important;
+  --wb-home-composer-arrow-fg: #7c4575 !important;
+  --wb-todo-menu-bg-hover: #f4e2fb !important;
+  --wb-bg-input-slot-gradient: linear-gradient(180deg, #eedaf7 0%, #fbf0ff 100%) !important;
+  --wb-bg-popover: #fffaff !important;
+  --wb-bg-popover-picker: #fffaff !important;
+  --wb-bg-modal: #fffaff !important;
+  --wb-color-bg-modal: #fffaff !important;
+  --wb-bg-item-selected: #f5e9ff !important;
+  --wb-bg-tooltip: #7c4575f2 !important;
+  --wb-bg-tooltip-hover: #86507f !important;
+  --wb-tooltip-bg: #7c4575f2 !important;
+  --wb-tooltip-text-color: #fffaff !important;
+
+  --wb-color-bg-primary-default: #fbf0ff !important;
+  --wb-color-bg-primary-hover: #f6e8fb !important;
+  --wb-color-bg-primary-active: #efdbf7 !important;
+  --wb-color-bg-primary-hover-strong: #e9d2f5 !important;
+  --wb-color-bg-secondary-default: #fffaff !important;
+  --wb-color-bg-secondary-hover-active: #fbf0ff !important;
+  --wb-color-bg-card-default: #fffaff !important;
+  --wb-color-bg-card-hover: #fbf0ff !important;
+  --wb-color-bg-input: rgb(124 69 117 / 0.06) !important;
+
+  /* 文字 */
+  --wb-color-text-primary: #3c2948 !important;
+  --wb-color-text-secondary: #715c7b !important;
+  --wb-color-text-tertiary: #9987ab !important;
+  --wb-color-text-disabled: #b9a8c4 !important;
+  --wb-color-text-solid: #3c2948 !important;
+  --wb-color-text-link-default: #94418a !important;
+  --wb-color-text-link-hover: #7b3f87 !important;
+  --wb-text-link: #94418a !important;
+  --wb-text-link-brand: #94418a !important;
+  --wb-message-action-color: #94418a !important;
+  --wb-message-action-color-hover: #7b3f87 !important;
+  --wb-message-color-bg: #fffbff !important;
+  --wb-message-color-text: #3c2948 !important;
+  --wb-message-border: 1px solid #f3deef !important;
+
+  /* 边框 */
+  --wb-border-default: #edd7ee !important;
+  --wb-border-subtle: #f3deef !important;
+  --wb-border-card: #e3c9e5b3 !important;
+  --wb-border-card-static: #f3deef !important;
+  --wb-border-popover: #e3c9e5 !important;
+  --wb-border-input: #e8d2ee !important;
+  --wb-popover-border-color: #e3c9e5 !important;
+  --wb-modal-border-color: #e3c9e5 !important;
+  --wb-color-border-secondary: #f3deef !important;
+  --wb-color-border-primary: #e3c9e5 !important;
+  --wb-color-border-solid: #d9b9df !important;
+  --wb-color-border-tertiary: #f8eaff !important;
+
+  /* 品牌与按钮 */
+  --wb-brand-primary: #b25299 !important;
+  --wb-brand-primary-subtle: #b2529924 !important;
+  --wb-brand-primary-deep: #7b3f87 !important;
+  --wb-button-primary-bg: #b25299 !important;
+  --wb-button-primary-fg: #fffaff !important;
+  --wb-button-primary-bg-hover: #9c4382 !important;
+  --wb-button-primary-bg-active: #8a3a78 !important;
+  --wb-button-primary-bg-disabled: #e6cfe0 !important;
+  --wb-button-primary-fg-disabled: #fffaff !important;
+  --wb-button-secondary-bg: #fffaff !important;
+  --wb-button-secondary-border: #e3c9e5 !important;
+  --wb-button-secondary-fg: #3c2948 !important;
+  --wb-button-secondary-bg-hover: #fbf0ff !important;
+  --wb-button-ghost-bg-hover: #f6e8fb !important;
+  --wb-button-ghost-bg-active: #efdbf7 !important;
+  --wb-button-ghost-fg: #715c7b !important;
+  --wb-button-ghost-fg-hover: #3c2948 !important;
+  --wb-button-ghost-fg-active: #3c2948 !important;
+  --wb-button-ghost-fg-disabled: #c3b2cd !important;
+  --wb-button-grey-bg: #f6e8fb !important;
+  --wb-button-grey-bg-hover: #efdbf7 !important;
+  --wb-button-grey-bg-active: #e9d2f5 !important;
+  --wb-button-grey-bg-disabled: #fbf0ff !important;
+  --wb-button-confirm-bg: #b25299 !important;
+  --wb-button-cancel-bg: #f6e8fb !important;
+
+  /* 选择控件 */
+  --wb-control-selected-bg: #b25299 !important;
+  --wb-control-selected-bg-hover: #9c4382 !important;
+  --wb-control-selected-bg-active: #8a3a78 !important;
+  --wb-control-selected-fg: #fffaff !important;
+  --wb-control-checkbox-selected-bg: #b25299 !important;
+  --wb-control-checkbox-selected-bg-hover: #9c4382 !important;
+  --wb-control-checkbox-selected-fg: #fffaff !important;
+  --wb-control-action-bg: #b25299 !important;
+
+  /* 输入框 */
+  --wb-input-color-bg: #fff9fe !important;
+  --wb-input-color-text: #3c2948 !important;
+  --wb-input-color-placeholder: #bdaac8 !important;
+  --wb-input-border-color: #e8d2ee !important;
+  --wb-input-border-color-hover: #d9b9df !important;
+  --wb-input-border-color-focus: #b25299 !important;
+  --wb-input-disabled-bg: #fbf0ff !important;
+  --wb-input-color-text-disabled: #b9a8c4 !important;
+
+  /* 状态与代码 */
+  --wb-status-success: #3f8062 !important;
+  --wb-status-error: #b34a6a !important;
+  --wb-status-warning: #97612f !important;
+  --wb-code-syntax-keyword: #94418a !important;
+  --wb-code-syntax-string: #3f7a62 !important;
+  --wb-code-syntax-number: #a0553f !important;
+  --wb-code-syntax-function: #7b5cc4 !important;
+  --wb-code-syntax-error: #b34a6a !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. 夜用（深色）WorkBuddy 设计令牌
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] body[data-application-name="workbuddy"] {
+  --wb-palette-gray-1: #231a2e !important;
+  --wb-palette-gray-2: #2c203c !important;
+  --wb-palette-gray-3: #1f1729 !important;
+  --wb-palette-gray-4: #342644 !important;
+  --wb-palette-gray-5: #453353 !important;
+
+  --wb-palette-brand-1: #3a2440 !important;
+  --wb-palette-brand-2: #4c2b52 !important;
+  --wb-palette-brand-3: #603467 !important;
+  --wb-palette-brand-4: #77417f !important;
+  --wb-palette-brand-5: #8e5098 !important;
+  --wb-palette-brand-7: #c37fb9 !important;
+  --wb-palette-brand-8: #e3a0d0 !important;
+  --wb-palette-brand-9: #f0b6df !important;
+  --wb-palette-brand-10: #d8a5ff !important;
+
+  --wb-bg-primary: #231a2e !important;
+  --wb-bg-secondary: #2c203c !important;
+  --wb-bg-tertiary: #342644 !important;
+  --wb-bg-card: #261b34 !important;
+  --wb-bg-card-hover: #30233f !important;
+  --wb-bg-card-strong: #30233f !important;
+  --wb-bg-hover: rgb(255 255 255 / 0.06) !important;
+  --wb-bg-active: rgb(255 255 255 / 0.10) !important;
+  --wb-sidebar-bg: #21192c !important;
+  --wb-home-bg-primary: #21192c !important;
+  --wb-home-bg-secondary: #1b1424 !important;
+  --wb-home-composer-card-bg: #2c203c !important;
+  --wb-home-input-slot-bg: #2a1f38 !important;
+  --wb-home-composer-chip-bg-hover: #342644 !important;
+  --wb-home-composer-sub-card-bg: #261b34 !important;
+  --wb-home-composer-arrow-fg: #f2cfeb !important;
+  --wb-todo-menu-bg-hover: #382a46 !important;
+  --wb-bg-input-slot-gradient: linear-gradient(180deg, #2a1e37 0%, #332640 100%) !important;
+  --wb-bg-popover: #2a1f38 !important;
+  --wb-bg-popover-picker: #2a1f38 !important;
+  --wb-bg-modal: #231a2e !important;
+  --wb-color-bg-modal: #2a1f38 !important;
+  --wb-bg-item-selected: #332640 !important;
+  --wb-bg-tooltip: #eadcef !important;
+  --wb-bg-tooltip-hover: #f3e8f7 !important;
+  --wb-tooltip-bg: #eadcef !important;
+  --wb-tooltip-text-color: #2a1634 !important;
+
+  --wb-color-bg-primary-default: #2c203c !important;
+  --wb-color-bg-primary-hover: #342644 !important;
+  --wb-color-bg-primary-active: #3d2c4e !important;
+  --wb-color-bg-primary-hover-strong: #453353 !important;
+  --wb-color-bg-secondary-default: #2a1f38 !important;
+  --wb-color-bg-secondary-hover-active: #2c203c !important;
+  --wb-color-bg-card-default: #2a1f38 !important;
+  --wb-color-bg-card-hover: #332640 !important;
+  --wb-color-bg-input: rgb(255 255 255 / 0.06) !important;
+
+  --wb-color-text-primary: #f9eafb !important;
+  --wb-color-text-secondary: #c4b0d3 !important;
+  --wb-color-text-tertiary: #9d8aad !important;
+  --wb-color-text-disabled: #6e5e7e !important;
+  --wb-color-text-solid: #f9eafb !important;
+  --wb-color-text-link-default: #d5a3ff !important;
+  --wb-color-text-link-hover: #efd2ff !important;
+  --wb-text-link: #d5a3ff !important;
+  --wb-text-link-brand: #d5a3ff !important;
+  --wb-message-action-color: #d5a3ff !important;
+  --wb-message-action-color-hover: #efd2ff !important;
+  --wb-message-color-bg: #261b34 !important;
+  --wb-message-color-text: #f9eafb !important;
+  --wb-message-border: 1px solid #3a2a47 !important;
+
+  --wb-border-default: #3a2a47 !important;
+  --wb-border-subtle: #33263f !important;
+  --wb-border-card: #4a365a80 !important;
+  --wb-border-card-static: #3a2a47 !important;
+  --wb-border-popover: #4b365e !important;
+  --wb-border-input: #453353 !important;
+  --wb-popover-border-color: #4b365e !important;
+  --wb-modal-border-color: #4b365e !important;
+  --wb-color-border-secondary: #3a2a47 !important;
+  --wb-color-border-primary: #2c203c !important;
+  --wb-color-border-solid: #57406b !important;
+  --wb-color-border-tertiary: #2a1f38 !important;
+
+  --wb-brand-primary: #f0b6df !important;
+  --wb-brand-primary-subtle: #f0b6df29 !important;
+  --wb-brand-primary-deep: #d8a5ff !important;
+  --wb-button-primary-bg: #e3a0d0 !important;
+  --wb-button-primary-fg: #2a1634 !important;
+  --wb-button-primary-bg-hover: #efb3dd !important;
+  --wb-button-primary-bg-active: #f8c7e6 !important;
+  --wb-button-primary-bg-disabled: #5a3f57 !important;
+  --wb-button-primary-fg-disabled: #8f748c !important;
+  --wb-button-secondary-bg: #261b34 !important;
+  --wb-button-secondary-border: #57406b !important;
+  --wb-button-secondary-fg: #f9eafb !important;
+  --wb-button-secondary-bg-hover: #30233f !important;
+  --wb-button-ghost-bg-hover: #33263f !important;
+  --wb-button-ghost-bg-active: #453353 !important;
+  --wb-button-ghost-fg: #c4b0d3 !important;
+  --wb-button-ghost-fg-hover: #f9eafb !important;
+  --wb-button-ghost-fg-active: #f9eafb !important;
+  --wb-button-ghost-fg-disabled: #6e5e7e !important;
+  --wb-button-grey-bg: #342644 !important;
+  --wb-button-grey-bg-hover: #453353 !important;
+  --wb-button-grey-bg-active: #57406b !important;
+  --wb-button-grey-bg-disabled: #2c203c !important;
+  --wb-button-confirm-bg: #e3a0d0 !important;
+  --wb-button-cancel-bg: #342644 !important;
+
+  --wb-control-selected-bg: #e3a0d0 !important;
+  --wb-control-selected-bg-hover: #efb3dd !important;
+  --wb-control-selected-bg-active: #f8c7e6 !important;
+  --wb-control-selected-fg: #2a1634 !important;
+  --wb-control-checkbox-selected-bg: #e3a0d0 !important;
+  --wb-control-checkbox-selected-bg-hover: #efb3dd !important;
+  --wb-control-checkbox-selected-fg: #2a1634 !important;
+  --wb-control-action-bg: #e3a0d0 !important;
+
+  --wb-input-color-bg: #241b30 !important;
+  --wb-input-color-text: #f9eafb !important;
+  --wb-input-color-placeholder: #8f7aa0 !important;
+  --wb-input-border-color: #57406b !important;
+  --wb-input-border-color-hover: #6c5284 !important;
+  --wb-input-border-color-focus: #e3a0d0 !important;
+  --wb-input-disabled-bg: #241b30 !important;
+  --wb-input-color-text-disabled: #6e5e7e !important;
+
+  --wb-status-success: #7bc4a1 !important;
+  --wb-status-error: #ef9bb8 !important;
+  --wb-status-warning: #deb17d !important;
+  --wb-code-syntax-keyword: #d5a3ff !important;
+  --wb-code-syntax-string: #7bc4a1 !important;
+  --wb-code-syntax-number: #deb17d !important;
+  --wb-code-syntax-function: #b99af0 !important;
+  --wb-code-syntax-error: #ef9bb8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. 输入框组件（--cr-*，作用于 .cr-theme 内部）
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] .cr-theme[data-cr-theme="light"] {
+  --cr-internal-text-primary: #3c2948 !important;
+  --cr-internal-text-secondary: #715c7b !important;
+  --cr-internal-text-tertiary: #9987ab !important;
+  --cr-internal-text-disabled: #baa9c5 !important;
+  --cr-internal-text-link: #94418a !important;
+  --cr-internal-text-link-hover: #7b3f87 !important;
+  --cr-internal-text-success: #3f8062 !important;
+  --cr-internal-text-error: #b34a6a !important;
+  --cr-internal-text-error-default: #b34a6a !important;
+  --cr-internal-bg-canvas: #fff7fc !important;
+  --cr-internal-bg-primary: #fff9fe !important;
+  --cr-internal-message-list-bottom-mask-bg: #fff7fc !important;
+  --cr-internal-bg-primary-default: #fbf0ff !important;
+  --cr-internal-bg-secondary: #fbf0ff !important;
+  --cr-internal-bg-tertiary: #f8eaff !important;
+  --cr-internal-bg-neutral-inset: #f2e5ff !important;
+  --cr-internal-bg-brand-inset: #f6dff2 !important;
+  --cr-internal-bg-elevated: #fffaff !important;
+  --cr-internal-bg-code: #f7efff !important;
+  --cr-internal-bg-code-header: #f3e8fe !important;
+  --cr-internal-bg-hover: #f6e8fb !important;
+  --cr-internal-bg-emphasis-subtle: #efdbf7 !important;
+  --cr-internal-bg-contrast: #7b3f87 !important;
+  --cr-internal-border-default: #f3deef !important;
+  --cr-internal-border-strong: #e3c9e5 !important;
+  --cr-internal-border-primary: #e3c9e5 !important;
+  --cr-internal-border-faint: #f8eaff !important;
+  --cr-internal-border-elevated: #e3c9e5 !important;
+  --cr-internal-icon-primary: #7c4575 !important;
+  --cr-internal-icon-disabled: #c3b2cd !important;
+  --cr-internal-control-selected-bg: #b25299 !important;
+  --cr-internal-control-selected-fg: #fffaff !important;
+  --cr-internal-status-success: #3f8062 !important;
+  --cr-internal-status-error: #b34a6a !important;
+  --cr-internal-status-warning: #97612f !important;
+  --cr-internal-status-info: #7b5cc4 !important;
+  --cr-internal-error-color: #b34a6a !important;
+  --cr-internal-user-bubble-bg: #f5e7ff !important;
+  --cr-internal-im-outgoing-bubble-bg: #f5e7ff !important;
+  --cr-internal-scrollbar-thumb: #e9d2ee !important;
+  --cr-internal-scrollbar-thumb-hover: #d9b7e2 !important;
+  --cr-internal-brand-primary: #b25299 !important;
+  --cr-internal-im-pill-button-text: #94418a !important;
+  --cr-internal-send-button-fill: #b25299 !important;
+  --cr-internal-send-button-fill-stop: #c968a6 !important;
+  --cr-internal-send-button-fill-disabled: #e6cfe0 !important;
+  --cr-internal-input-shell-border-from: #e3c9e5 !important;
+  --cr-internal-input-shell-border-to: #f3deef !important;
+  --cr-internal-text-placeholder-from: #b8a4c4 !important;
+  --cr-internal-text-placeholder-to: #cbb9d5 !important;
+  --cr-internal-bg-input-inset: #f8edff !important;
+  --cr-internal-toggle-off-bg: #e6d5ec !important;
+  --cr-internal-badge-bg: #f2e5ff !important;
+  --cr-internal-badge-text: #715c7b !important;
+  --cr-internal-popover-bg: #fffaff !important;
+  --cr-internal-popover-border: #e3c9e5 !important;
+  --cr-internal-popover-divider: #f3deef !important;
+  --cr-internal-tooltip-bg: #7c4575 !important;
+  --cr-internal-tooltip-text-color: #fffaff !important;
+  --cr-internal-item-hover-bg: #f6e8fb !important;
+}
+html[data-theme="dark"] .cr-theme[data-cr-theme="dark"] {
+  --cr-internal-text-primary: #f9eafb !important;
+  --cr-internal-text-secondary: #c4b0d3 !important;
+  --cr-internal-text-tertiary: #9d8aad !important;
+  --cr-internal-text-disabled: #6e5e7e !important;
+  --cr-internal-text-link: #d5a3ff !important;
+  --cr-internal-text-link-hover: #efd2ff !important;
+  --cr-internal-text-success: #7bc4a1 !important;
+  --cr-internal-text-error: #ef9bb8 !important;
+  --cr-internal-text-error-default: #ef9bb8 !important;
+  --cr-internal-bg-canvas: #1b1424 !important;
+  --cr-internal-bg-primary: #241b30 !important;
+  --cr-internal-message-list-bottom-mask-bg: #1b1424 !important;
+  --cr-internal-bg-primary-default: #2c203c !important;
+  --cr-internal-bg-secondary: #2c203c !important;
+  --cr-internal-bg-tertiary: #342644 !important;
+  --cr-internal-bg-neutral-inset: #342644 !important;
+  --cr-internal-bg-brand-inset: #402e58 !important;
+  --cr-internal-bg-elevated: #2a1f38 !important;
+  --cr-internal-bg-code: #221931 !important;
+  --cr-internal-bg-code-header: #2a1e37 !important;
+  --cr-internal-bg-hover: #33263f !important;
+  --cr-internal-bg-emphasis-subtle: #453353 !important;
+  --cr-internal-bg-contrast: #f9eafb !important;
+  --cr-internal-border-default: #3a2a47 !important;
+  --cr-internal-border-strong: #57406b !important;
+  --cr-internal-border-primary: #453353 !important;
+  --cr-internal-border-faint: #2c203c !important;
+  --cr-internal-border-elevated: #57406b !important;
+  --cr-internal-icon-primary: #f4def2 !important;
+  --cr-internal-icon-disabled: #6e5e7e !important;
+  --cr-internal-control-selected-bg: #e3a0d0 !important;
+  --cr-internal-control-selected-fg: #2a1634 !important;
+  --cr-internal-status-success: #7bc4a1 !important;
+  --cr-internal-status-error: #ef9bb8 !important;
+  --cr-internal-status-warning: #deb17d !important;
+  --cr-internal-status-info: #c8b4ff !important;
+  --cr-internal-error-color: #ef9bb8 !important;
+  --cr-internal-user-bubble-bg: #30243d !important;
+  --cr-internal-im-outgoing-bubble-bg: #30243d !important;
+  --cr-internal-scrollbar-thumb: #4c3b5e !important;
+  --cr-internal-scrollbar-thumb-hover: #6a5482 !important;
+  --cr-internal-brand-primary: #e3a0d0 !important;
+  --cr-internal-im-pill-button-text: #f0b6df !important;
+  --cr-internal-send-button-fill: #e3a0d0 !important;
+  --cr-internal-send-button-fill-stop: #efb3dd !important;
+  --cr-internal-send-button-fill-disabled: #5a3f57 !important;
+  --cr-internal-input-shell-border-from: #57406b !important;
+  --cr-internal-input-shell-border-to: #3a2a47 !important;
+  --cr-internal-text-placeholder-from: #8f7aa0 !important;
+  --cr-internal-text-placeholder-to: #a390b3 !important;
+  --cr-internal-bg-input-inset: #2c203c !important;
+  --cr-internal-toggle-off-bg: #453353 !important;
+  --cr-internal-badge-bg: #342644 !important;
+  --cr-internal-badge-text: #c4b0d3 !important;
+  --cr-internal-popover-bg: #2a1f38 !important;
+  --cr-internal-popover-border: #57406b !important;
+  --cr-internal-popover-divider: #3a2a47 !important;
+  --cr-internal-tooltip-bg: #eadcef !important;
+  --cr-internal-tooltip-text-color: #2a1634 !important;
+  --cr-internal-item-hover-bg: #33263f !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. WorkBuddy 组件的少量结构色（令牌覆盖不到的地方）
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] body[data-application-name="workbuddy"] .wb-home-composer .wb-home-composer__input-slot .cr-input-box__main {
+  background: linear-gradient(180deg, #eedaf7 0%, #fbf0ff 100%) !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-composer .wb-home-composer__input-slot .cr-input-box__main {
+  background: linear-gradient(180deg, #2a1e37 0%, #332640 100%) !important;
+}
+/* 输入卡片内部的容器在深色主题下有一段写死的 #1f1f1f，会盖住上面的渐变 */
+html[data-theme="light"] body[data-application-name="workbuddy"] .wb-home-composer .wb-home-composer__input-slot .cr-input-container {
+  background: transparent !important;
+  border-color: #e3c9e5 !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-composer .wb-home-composer__input-slot .cr-input-container {
+  background: transparent !important;
+  border-color: #57406b !important;
+}
+html[data-theme="light"] body[data-application-name="workbuddy"] .conversation-input__box .cr-input-container {
+  background: #fff9fe !important;
+  border-color: #e3c9e5 !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .conversation-input__box .cr-input-container {
+  background: #241b30 !important;
+  border-color: #57406b !important;
+}
+/* 输入卡右下角的模型/语音/发送工具组默认有一块不透明底色，换肤后会露出白块 */
+html[data-theme="light"] body[data-application-name="workbuddy"] .wb-home-composer .cr-input-toolbar__right {
+  background: transparent !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-composer .cr-input-toolbar__right {
+  background: transparent !important;
+}
+html[data-theme="light"] body[data-application-name="workbuddy"] .cr-workspace-picker .cr-input-footer-item__icon,
+html[data-theme="light"] body[data-application-name="workbuddy"] .cr-permission-setting .cr-input-footer-item__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .cr-workspace-picker .cr-input-footer-item__icon,
+html[data-theme="dark"] body[data-application-name="workbuddy"] .cr-permission-setting .cr-input-footer-item__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+body[data-application-name="workbuddy"] .conversation-list-logo .logo-workbuddy-title {
+  color: var(--starplush-deep, #c85d93) !important;
+}
+body[data-application-name="workbuddy"] .conversation-list-version-badge {
+  color: var(--starplush-ink, #7c4575) !important;
+  background: var(--starplush-lilac-pale, #eee3ff) !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .conversation-list-version-badge {
+  background: #342644 !important;
+}
+
+/* 首页的 WorkBuddy 机器人保留，但调成粉紫光晕 */
+body[data-application-name="workbuddy"] .wb-home-route {
+  background-image: radial-gradient(900px 420px at 52% -12%, rgb(255 214 232 / 0.32), transparent 68%) !important;
+  background-repeat: no-repeat !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-route {
+  background-image: radial-gradient(900px 420px at 52% -12%, rgb(181 155 233 / 0.16), transparent 68%) !important;
+}
+/* WorkBuddy 在深色主题下有几处写死的 #141414 / #1f1f1f 背景，令牌覆盖不到 */
+html[data-theme="light"] body[data-application-name="workbuddy"] .teams-container,
+html[data-theme="light"] body[data-application-name="workbuddy"] .wb-home-route {
+  background-color: #fff7fc !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .teams-container,
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-route {
+  background-color: #1b1424 !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .wb-home-route__body {
+  background: transparent !important;
+}
+/* 对话页：外层容器和 .conversation-shell 各有写死的白 / 黑底，统一换成星棉猫底色 */
+html[data-theme="light"] body[data-application-name="workbuddy"] .teams-grid-scroll-content,
+html[data-theme="light"] body[data-application-name="workbuddy"] .layout-window-frame__body,
+html[data-theme="light"] body[data-application-name="workbuddy"] .conversation-shell {
+  background-color: #fff7fc !important;
+}
+html[data-theme="light"] body[data-application-name="workbuddy"] .conversation-shell {
+  background-image: radial-gradient(900px 420px at 52% -12%, rgb(255 214 232 / 0.32), transparent 68%) !important;
+  background-repeat: no-repeat !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .teams-grid-scroll-content,
+html[data-theme="dark"] body[data-application-name="workbuddy"] .layout-window-frame__body,
+html[data-theme="dark"] body[data-application-name="workbuddy"] .conversation-shell {
+  background-color: #1b1424 !important;
+}
+html[data-theme="dark"] body[data-application-name="workbuddy"] .conversation-shell {
+  background-image: radial-gradient(900px 420px at 52% -12%, rgb(181 155 233 / 0.16), transparent 68%) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. 星棉猫 + 打字气泡（只在对话页出现；空白首页不出现）
+   -------------------------------------------------------------------------- */
+#starplush-pet {
+  display: none;
+}
+body[data-application-name="workbuddy"] > #starplush-pet {
+  display: none !important;
+}
+/* 小猫是对话层里的背景：在消息文字下面，不占点击，也不挡输入框和按钮 */
+body[data-application-name="workbuddy"] .conversation-shell__main {
+  position: relative;
+  z-index: 1;
+}
+html:has(.conversation-input__box) body[data-application-name="workbuddy"] .conversation-shell > #starplush-pet {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  left: 4px;
+  width: 160px;
+  height: 180px;
+  pointer-events: none;
+  background: url("__CAT_SPRITE__") no-repeat 26px 22px / 112px 140px;
+}
+#starplush-pet > .starplush-pet__bubble {
+  display: block;
+  position: absolute;
+  left: 40px;
+  top: 4px;
+  box-sizing: border-box;
+  width: 84px;
+  height: 34px;
+  border: 2px solid #d78ab5;
+  border-radius: 14px;
+  background: #ffffff;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.7);
+  animation: starplush-bubble-life 5.2s ease-out infinite;
+}
+#starplush-pet > .starplush-pet__bubble::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: 2px solid #d78ab5;
+  border-bottom: 2px solid #d78ab5;
+  transform: rotate(45deg);
+}
+#starplush-pet .starplush-pet__text {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  height: 16px;
+  margin-top: -8px;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  animation: starplush-bubble-type 5.2s step-end infinite;
+}
+#starplush-pet .starplush-pet__heart {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: url("__HEART_SPRITE__") no-repeat center / contain;
+}
+#starplush-pet .starplush-pet__dot {
+  flex: none;
+  display: block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+#starplush-pet .starplush-pet__dot::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #d78ab5;
+}
+@keyframes starplush-bubble-life {
+  0% { opacity: 0; transform: scale(.7); }
+  10% { opacity: .45; transform: scale(1); }
+  80% { opacity: .45; transform: scale(1); }
+  92% { opacity: 0; transform: scale(.96); }
+  100% { opacity: 0; transform: scale(.96); }
+}
+@keyframes starplush-bubble-type {
+  0%, 12% { clip-path: inset(0 100% 0 0); }
+  25% { clip-path: inset(0 75% 0 0); }
+  40% { clip-path: inset(0 50% 0 0); }
+  55% { clip-path: inset(0 25% 0 0); }
+  70%, 84% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #starplush-pet > .starplush-pet__bubble {
+    animation: none;
+    opacity: .45;
+    transform: none;
+  }
+  #starplush-pet .starplush-pet__text {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+}

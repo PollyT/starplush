@@ -1,0 +1,14 @@
+# Dependencies and local output
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
